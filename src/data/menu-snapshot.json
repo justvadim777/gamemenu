@@ -1,0 +1,660 @@
+{
+  "source": "Notion: Меню бара — Основное (33403017-bde4-819b-8acb-f868ded22593)",
+  "venue": "Остров Lounge",
+  "currency": "RUB",
+  "categories": {
+    "hits": {
+      "title": "Хиты",
+      "items": [
+        {
+          "name": "Манговый закат",
+          "volume_ml": 250,
+          "price": 790,
+          "ingredients": [
+            { "name": "Ром", "amount": 40, "unit": "мл" },
+            { "name": "Сироп маракуйя", "amount": 20, "unit": "мл" },
+            { "name": "Сироп манго", "amount": 20, "unit": "мл" },
+            { "name": "Лимонный фрэш", "amount": 20, "unit": "мл" },
+            { "name": "Содовая", "amount": 80, "unit": "мл" },
+            { "name": "Лёд", "amount": 70, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Островной бриз",
+          "volume_ml": 250,
+          "price": 790,
+          "ingredients": [
+            { "name": "Водка", "amount": 40, "unit": "мл" },
+            { "name": "Ананасовый сок", "amount": 80, "unit": "мл" },
+            { "name": "Блю кюрасао", "amount": 20, "unit": "мл" },
+            { "name": "Лимонный фрэш", "amount": 20, "unit": "мл" },
+            { "name": "Лёд", "amount": 120, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Ягер бомб",
+          "volume_ml": 250,
+          "price": 650,
+          "ingredients": [
+            { "name": "Ягермейстер", "amount": 40, "unit": "мл" },
+            { "name": "Ред Булл", "amount": 120, "unit": "мл" },
+            { "name": "Лёд", "amount": 120, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Тёмный остров",
+          "volume_ml": 250,
+          "price": 790,
+          "ingredients": [
+            { "name": "Ягермейстер", "amount": 40, "unit": "мл" },
+            { "name": "Кола", "amount": 120, "unit": "мл" },
+            { "name": "Лимонный фрэш", "amount": 20, "unit": "мл" },
+            { "name": "Лёд", "amount": 120, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Тропический охотник",
+          "volume_ml": 250,
+          "price": 820,
+          "ingredients": [
+            { "name": "Ягермейстер", "amount": 40, "unit": "мл" },
+            { "name": "Ананасовый сок", "amount": 80, "unit": "мл" },
+            { "name": "Лимонный фрэш", "amount": 20, "unit": "мл" },
+            { "name": "Лёд", "amount": 120, "unit": "г" }
+          ]
+        }
+      ]
+    },
+    "classic": {
+      "title": "Классические коктейли",
+      "items": [
+        {
+          "name": "Пина Колада",
+          "volume_ml": 300,
+          "price": 750,
+          "method": "Хардшейк 30 сек, перелить в хайбол со льдом",
+          "glassware": "Хайбол со льдом, украшение ананас/бамбук",
+          "criteria": "Кремовая текстура, ром не жжёт, без расслоения",
+          "ingredients": [
+            { "name": "Светлый ром", "amount": 40, "unit": "мл" },
+            { "name": "Сироп кокос", "amount": 20, "unit": "мл" },
+            { "name": "Ананасовый сок", "amount": 80, "unit": "мл" },
+            { "name": "Сливки 11%", "amount": 20, "unit": "мл" },
+            { "name": "Лёд", "amount": 150, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Маргарита",
+          "volume_ml": 90,
+          "price": 700,
+          "method": "Шейк 20–30 сек, стрейнер в шале",
+          "glassware": "Шале без льда",
+          "criteria": "Яркая кислотность, чистый вкус, слоёный край",
+          "ingredients": [
+            { "name": "Текила Кампо Азул", "amount": 35, "unit": "мл" },
+            { "name": "Лимонный фрэш", "amount": 20, "unit": "мл" },
+            { "name": "Ликёр Болс Трипл Сек", "amount": 20, "unit": "мл" },
+            { "name": "Сахарный сироп", "amount": 15, "unit": "мл" }
+          ]
+        },
+        {
+          "name": "Негрони",
+          "volume_ml": 250,
+          "price": 750,
+          "method": "Билд в рокс, легко смешать",
+          "glassware": "Рокс со льдом, долька апельсина",
+          "criteria": "Баланс горечи и сладости",
+          "ingredients": [
+            { "name": "Джин", "amount": 30, "unit": "мл" },
+            { "name": "Вермут Россо", "amount": 30, "unit": "мл" },
+            { "name": "Мартини Биттер", "amount": 30, "unit": "мл" },
+            { "name": "Лёд", "amount": 150, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Текила санрайз",
+          "volume_ml": 300,
+          "price": 700,
+          "method": "Билд в хайбол, не перемешивать",
+          "glassware": "Хайбол со льдом, долька апельсина",
+          "criteria": "Градиент, гренадин не перемешан полностью",
+          "ingredients": [
+            { "name": "Текила", "amount": 35, "unit": "мл" },
+            { "name": "Апельсиновый сок", "amount": 80, "unit": "мл" },
+            { "name": "Гренадин", "amount": 10, "unit": "мл" },
+            { "name": "Лёд", "amount": 150, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Апероль спритц",
+          "volume_ml": 210,
+          "price": 700,
+          "method": "Билд в винный бокал, легко смешать",
+          "glassware": "Винный бокал со льдом, круг апельсина",
+          "criteria": "Много газа, лёгкий, освежающий",
+          "ingredients": [
+            { "name": "Апероль", "amount": 40, "unit": "мл" },
+            { "name": "Содовая", "amount": 30, "unit": "мл" },
+            { "name": "Буржуа", "amount": 100, "unit": "мл" },
+            { "name": "Лёд", "amount": 150, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Секс на пляже",
+          "volume_ml": 300,
+          "price": 750,
+          "method": "Шейк 30 сек, перелить в хайбол со льдом",
+          "glassware": "Хайбол со льдом, долька апельсина",
+          "criteria": "Фруктовый, не приторный",
+          "ingredients": [
+            { "name": "Водка Хаски", "amount": 35, "unit": "мл" },
+            { "name": "Ликёр Болс Персик", "amount": 20, "unit": "мл" },
+            { "name": "Сок ананас/морс", "amount": 80, "unit": "мл" },
+            { "name": "Лимонный фрэш", "amount": 20, "unit": "мл" },
+            { "name": "Сахарный сироп", "amount": 20, "unit": "мл" },
+            { "name": "Лёд", "amount": 150, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Космополитан",
+          "volume_ml": 110,
+          "price": 700,
+          "method": "Шейк 30 сек, стрейнер в шале",
+          "glassware": "Шале без льда",
+          "criteria": "Чистый, слегка сухой, без мутности",
+          "ingredients": [
+            { "name": "Водка Хаски", "amount": 35, "unit": "мл" },
+            { "name": "Ликёр Болс Трипл Сек", "amount": 20, "unit": "мл" },
+            { "name": "Клюквенный морс", "amount": 35, "unit": "мл" },
+            { "name": "Лимонный фрэш", "amount": 20, "unit": "мл" }
+          ]
+        }
+      ]
+    },
+    "author": {
+      "title": "Авторские коктейли",
+      "items": [
+        {
+          "name": "Шабаш",
+          "volume_ml": 130,
+          "price": 750,
+          "method": "Шейк 20–30 сек, стрейнер в шале",
+          "glassware": "Шале без льда",
+          "ingredients": [
+            { "name": "Водка", "amount": 20, "unit": "мл" },
+            { "name": "Кофейный ликёр", "amount": 20, "unit": "мл" },
+            { "name": "Сироп маракуйя", "amount": 40, "unit": "мл" },
+            { "name": "Эспрессо", "amount": 50, "unit": "мл" }
+          ]
+        },
+        {
+          "name": "Не джин тоник",
+          "volume_ml": 300,
+          "price": 700,
+          "method": "Билд в хайбол со льдом",
+          "glassware": "Хайбол со льдом",
+          "ingredients": [
+            { "name": "Джин", "amount": 20, "unit": "мл" },
+            { "name": "Мартини Экстра Драй", "amount": 20, "unit": "мл" },
+            { "name": "Лимонный фрэш", "amount": 20, "unit": "мл" },
+            { "name": "Сахарный сироп", "amount": 20, "unit": "мл" },
+            { "name": "Гренадин", "amount": 40, "unit": "мл" },
+            { "name": "Содовая", "amount": 80, "unit": "мл" },
+            { "name": "Лёд", "amount": 50, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Выбирай сама",
+          "volume_ml": 300,
+          "price": 750,
+          "method": "Шейк 20 сек, перелить в хайбол со льдом",
+          "glassware": "Хайбол со льдом, долька апельсина",
+          "ingredients": [
+            { "name": "Ром Барсело", "amount": 20, "unit": "мл" },
+            { "name": "Вермут Бьянко", "amount": 20, "unit": "мл" },
+            { "name": "Лимонный фрэш", "amount": 20, "unit": "мл" },
+            { "name": "Сироп личи", "amount": 20, "unit": "мл" },
+            { "name": "Ананасовый сок", "amount": 60, "unit": "мл" },
+            { "name": "Лёд", "amount": 150, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Восточный любовник",
+          "volume_ml": 300,
+          "price": 750,
+          "method": "Шейк 20 сек, перелить в хайбол со льдом",
+          "glassware": "Хайбол со льдом, долька апельсина",
+          "ingredients": [
+            { "name": "Барсело Аньехо", "amount": 10, "unit": "мл" },
+            { "name": "Ром Хаус", "amount": 20, "unit": "мл" },
+            { "name": "Ликёр Болс Персик", "amount": 20, "unit": "мл" },
+            { "name": "Сироп Барлайн яблоко", "amount": 20, "unit": "мл" },
+            { "name": "Ананасовый сок", "amount": 80, "unit": "мл" },
+            { "name": "Лёд", "amount": 140, "unit": "г" }
+          ]
+        }
+      ]
+    },
+    "mix": {
+      "title": "Микс-дринки",
+      "items": [
+        {
+          "name": "Виски-кола",
+          "volume_ml": 250,
+          "price": 500,
+          "method": "Билд",
+          "ingredients": [
+            { "name": "Виски", "amount": 40, "unit": "мл" },
+            { "name": "Кола", "amount": 120, "unit": "мл" },
+            { "name": "Лёд", "amount": 40, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Джин-тоник",
+          "volume_ml": 250,
+          "price": 550,
+          "method": "Билд",
+          "ingredients": [
+            { "name": "Джин", "amount": 40, "unit": "мл" },
+            { "name": "Тоник", "amount": 120, "unit": "мл" },
+            { "name": "Лёд", "amount": 40, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Ром-кола",
+          "volume_ml": 250,
+          "price": 500,
+          "method": "Билд",
+          "ingredients": [
+            { "name": "Ром", "amount": 40, "unit": "мл" },
+            { "name": "Кола", "amount": 120, "unit": "мл" },
+            { "name": "Лёд", "amount": 40, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Водка-энергетик",
+          "volume_ml": 250,
+          "price": 650,
+          "method": "Билд",
+          "ingredients": [
+            { "name": "Водка", "amount": 40, "unit": "мл" },
+            { "name": "Ред Булл", "amount": 120, "unit": "мл" },
+            { "name": "Лёд", "amount": 40, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Фиеро-тоник",
+          "volume_ml": 250,
+          "price": 650,
+          "method": "Билд",
+          "ingredients": [
+            { "name": "Мартини Фиеро", "amount": 40, "unit": "мл" },
+            { "name": "Тоник", "amount": 120, "unit": "мл" },
+            { "name": "Лёд", "amount": 40, "unit": "г" }
+          ]
+        },
+        {
+          "name": "Бьянко-тоник",
+          "volume_ml": 250,
+          "price": 650,
+          "method": "Билд",
+          "ingredients": [
+            { "name": "Мартини Бьянко", "amount": 40, "unit": "мл" },
+            { "name": "Тоник", "amount": 120, "unit": "мл" },
+            { "name": "Лёд", "amount": 40, "unit": "г" }
+          ]
+        }
+      ]
+    },
+    "shots": {
+      "title": "Шоты",
+      "items": [
+        {
+          "name": "Б-52",
+          "volume_ml": 45,
+          "price": 550,
+          "method": "Лэйринг",
+          "glassware": "Стопка",
+          "ingredients": [
+            { "name": "Кофейный ликёр", "amount": 15, "unit": "мл" },
+            { "name": "Сливочный ликёр", "amount": 15, "unit": "мл" },
+            { "name": "Трипл Сек", "amount": 15, "unit": "мл" }
+          ]
+        },
+        {
+          "name": "Б-53",
+          "volume_ml": 45,
+          "price": 550,
+          "method": "Лэйринг",
+          "glassware": "Стопка",
+          "ingredients": [
+            { "name": "Кофейный ликёр", "amount": 15, "unit": "мл" },
+            { "name": "Сливочный ликёр", "amount": 15, "unit": "мл" },
+            { "name": "Абсент", "amount": 15, "unit": "мл" }
+          ]
+        },
+        {
+          "name": "Хиросима",
+          "volume_ml": 45,
+          "price": 480,
+          "method": "Лэйринг + 3 капли гренадина",
+          "glassware": "Стопка",
+          "ingredients": [
+            { "name": "Самбука", "amount": 15, "unit": "мл" },
+            { "name": "Сливочный ликёр", "amount": 15, "unit": "мл" },
+            { "name": "Абсент", "amount": 15, "unit": "мл" },
+            { "name": "Гренадин", "amount": 3, "unit": "капель" }
+          ]
+        },
+        {
+          "name": "Боярский",
+          "volume_ml": 40,
+          "price": 500,
+          "method": "Лэйринг + 3 капли табаско",
+          "glassware": "Стопка",
+          "ingredients": [
+            { "name": "Водка", "amount": 20, "unit": "мл" },
+            { "name": "Гренадин", "amount": 20, "unit": "мл" },
+            { "name": "Табаско", "amount": 3, "unit": "капель" }
+          ]
+        },
+        {
+          "name": "Флаг",
+          "volume_ml": 45,
+          "price": 600,
+          "method": "Лэйринг",
+          "glassware": "Стопка",
+          "ingredients": [
+            { "name": "Гренадин", "amount": 15, "unit": "мл" },
+            { "name": "Блю кюрасао", "amount": 15, "unit": "мл" },
+            { "name": "Водка", "amount": 15, "unit": "мл" }
+          ]
+        }
+      ]
+    },
+    "pf_shots": {
+      "title": "ПФ шоты (полуфабрикаты)",
+      "items": [
+        {
+          "name": "Океан любви",
+          "volume_ml": 1000,
+          "price": 1300,
+          "note": "Заготовка",
+          "ingredients": [
+            { "name": "Водка Хаус", "amount": 360, "unit": "мл" },
+            { "name": "Сироп блю кюрасао", "amount": 240, "unit": "мл" },
+            { "name": "Сок в ассорт.", "amount": 360, "unit": "мл" },
+            { "name": "Вода", "amount": 140, "unit": "мл" }
+          ]
+        },
+        {
+          "name": "Крепкий сет",
+          "volume_ml": 1000,
+          "price": 1500,
+          "note": "Заготовка",
+          "ingredients": [
+            { "name": "Виски Хаус", "amount": 360, "unit": "мл" },
+            { "name": "Кофейный ликёр", "amount": 360, "unit": "мл" },
+            { "name": "Лимонный сок", "amount": 240, "unit": "мл" },
+            { "name": "Вода", "amount": 140, "unit": "мл" }
+          ]
+        },
+        {
+          "name": "Тропический сет",
+          "volume_ml": 1000,
+          "price": 1200,
+          "note": "Заготовка",
+          "ingredients": [
+            { "name": "Ром Хаус", "amount": 250, "unit": "мл" },
+            { "name": "Ликёр персик", "amount": 150, "unit": "мл" },
+            { "name": "Корд манго-маракуйя", "amount": 500, "unit": "мл" }
+          ]
+        }
+      ]
+    },
+    "spirits": {
+      "title": "Алкоголь на розлив",
+      "groups": {
+        "vodka": {
+          "title": "Водка",
+          "items": [
+            { "name": "Белуга Noble", "volume_ml": 40, "price": 650 },
+            { "name": "Белуга Gold", "volume_ml": 40, "price": 950 },
+            { "name": "Белая Берёзка", "volume_ml": 40, "price": 400 }
+          ]
+        },
+        "tequila": {
+          "title": "Текила",
+          "items": [
+            { "name": "Агавита Бланко", "volume_ml": 40, "price": 590 },
+            { "name": "Агавита Голд", "volume_ml": 40, "price": 590 },
+            { "name": "Еспалон Бланко", "volume_ml": 40, "price": 900 }
+          ]
+        },
+        "gin": {
+          "title": "Джин",
+          "items": [
+            { "name": "Басфорт", "volume_ml": 40, "price": 450 },
+            { "name": "Бомбей Сапфир", "volume_ml": 40, "price": 700 },
+            { "name": "Грин Бабон", "volume_ml": 40, "price": 400 }
+          ]
+        },
+        "whiskey": {
+          "title": "Виски",
+          "items": [
+            { "name": "Джек Дэниелс", "volume_ml": 40, "price": 750 },
+            { "name": "Джеймсон", "volume_ml": 40, "price": 700 },
+            { "name": "Баллантайнс", "volume_ml": 40, "price": 650 }
+          ]
+        },
+        "rum": {
+          "title": "Ром",
+          "items": [
+            { "name": "Окхард Оригинал", "volume_ml": 40, "price": 650 },
+            { "name": "Барсело Аньехо", "volume_ml": 40, "price": 750 },
+            { "name": "Девил Исланд Бланко", "volume_ml": 40, "price": 550 }
+          ]
+        },
+        "vermouth_liqueur": {
+          "title": "Вермут / Ликёр",
+          "items": [
+            { "name": "Ягермейстер", "volume_ml": 40, "price": 650 },
+            { "name": "Самбука", "volume_ml": 40, "price": 550 },
+            { "name": "Абсент", "volume_ml": 40, "price": 550 },
+            { "name": "Бейлис", "volume_ml": 40, "price": 550 },
+            { "name": "Мартини (Фиеро / Бьянко / Россо)", "volume_ml": 40, "price": 500 }
+          ]
+        },
+        "cognac": {
+          "title": "Коньяк",
+          "items": [
+            { "name": "Роулет VS", "volume_ml": 40, "price": 750 }
+          ]
+        }
+      }
+    },
+    "wine": {
+      "title": "Вино",
+      "bottles_750ml": [
+        { "name": "Sauvignon Blanc", "price": 3000 },
+        { "name": "Cabernet Sauvignon", "price": 3000 },
+        { "name": "Rose", "price": 3000 },
+        { "name": "Бруни Prosecco", "price": 3200 },
+        { "name": "Буржуа", "price": 1500 },
+        { "name": "Мартини Просекко", "price": 4300 },
+        { "name": "Мартини Асти", "price": 4100 },
+        { "name": "Golubitskoe Estate Cabernet Sauvignon", "price": 4300 },
+        { "name": "Golubitskoe Estate Chardonnay", "price": 4300 }
+      ],
+      "by_glass": [
+        { "name": "Буржуа", "price_125ml": 350, "price_750ml": 1800 },
+        { "name": "Pinot Noir", "price_125ml": 650, "price_750ml": 3600 },
+        { "name": "Riesling", "price_125ml": 650, "price_750ml": 3600 },
+        { "name": "Pinot Grigio", "price_125ml": 450, "price_750ml": 2500 }
+      ]
+    },
+    "non_alcoholic": {
+      "title": "Безалкогольные напитки",
+      "items": [
+        { "name": "Кола", "volume_ml": 250, "price": 350 },
+        { "name": "Кола Зеро", "volume_ml": 250, "price": 350 },
+        { "name": "Бонаква б/г", "volume_ml": 250, "price": 350 },
+        { "name": "Бонаква газ", "volume_ml": 250, "price": 350 },
+        { "name": "Боржоми", "volume_ml": 500, "price": 400 },
+        { "name": "Рич тоник", "volume_ml": 250, "price": 350 },
+        { "name": "Сок", "volume_ml": 200, "price": 350 },
+        { "name": "Ред Булл", "volume_ml": 250, "price": 400 }
+      ]
+    },
+    "lemonades": {
+      "title": "Лимонады",
+      "items": [
+        { "name": "Мохито Б/А", "volume_ml": 400, "price": 550 },
+        { "name": "Мохито Б/А", "volume_ml": 1000, "price": 1100 },
+        { "name": "Манго-Маракуйя", "volume_ml": 400, "price": 550 },
+        { "name": "Манго-Маракуйя", "volume_ml": 1000, "price": 1100 },
+        { "name": "Цитрусовый", "volume_ml": 400, "price": 550 },
+        { "name": "Цитрусовый", "volume_ml": 1000, "price": 1100 },
+        { "name": "Лайм-Ягоды", "volume_ml": 400, "price": 550 },
+        { "name": "Лайм-Ягоды", "volume_ml": 1000, "price": 1100 },
+        { "name": "Виноград-Жасмин", "volume_ml": 400, "price": 550 }
+      ]
+    },
+    "tea": {
+      "title": "Чай",
+      "groups": {
+        "chinese": {
+          "title": "Китайские чаи",
+          "items": [
+            { "name": "Пуэр", "grams_range": "5–10", "volume_range_ml": "600–900", "price_range": "700–1000", "pour_700ml": 850 },
+            { "name": "Те Гуа Инь", "grams_range": "5–10", "volume_range_ml": "600–900", "price_range": "700–1000", "pour_700ml": 850 },
+            { "name": "Да Хун Пао", "grams_range": "5–10", "volume_range_ml": "600–900", "price_range": "700–1000", "pour_700ml": 850 }
+          ]
+        },
+        "world": {
+          "title": "Мировые чаи",
+          "items": [
+            { "name": "Ассам", "grams_range": "5–10", "volume_range_ml": "600–900", "price_range": "600–900" },
+            { "name": "Эрл Грей", "grams_range": "5–10", "volume_range_ml": "600–900", "price_range": "600–900" },
+            { "name": "Таёжный сбор", "grams_range": "5–10", "volume_range_ml": "600–900", "price_range": "600–900" },
+            { "name": "Сенча", "grams_range": "5–10", "volume_range_ml": "600–900", "price_range": "700–1000" },
+            { "name": "Моли Хуа Ча", "grams_range": "5–10", "volume_range_ml": "600–900", "price_range": "700–1000" },
+            { "name": "Молочный улун", "grams_range": "5–10", "volume_range_ml": "600–900", "price_range": "700–1000" }
+          ]
+        },
+        "non_tea": {
+          "title": "Нечайные чаи",
+          "items": [
+            {
+              "name": "Облепиха-Груша",
+              "volume_range_ml": "600–900",
+              "price_range": "800–1000",
+              "ingredients": [
+                { "name": "Пюре облепихи", "amount": 40, "unit": "мл" },
+                { "name": "Пюре груши", "amount": 40, "unit": "мл" },
+                { "name": "Имбирь", "amount": 20, "unit": "г" },
+                { "name": "Корица", "amount": 6, "unit": "г" },
+                { "name": "Мёд", "amount": 30, "unit": "г" }
+              ]
+            },
+            {
+              "name": "Манго-Маракуйя",
+              "volume_range_ml": "600–900",
+              "price_range": "800–1000",
+              "ingredients": [
+                { "name": "Пюре манго", "amount": 40, "unit": "мл" },
+                { "name": "Пюре маракуйи", "amount": 40, "unit": "мл" },
+                { "name": "Апельсин", "amount": 3, "unit": "г" },
+                { "name": "Мята", "amount": 7, "unit": "г" },
+                { "name": "Мёд", "amount": 30, "unit": "г" }
+              ]
+            },
+            {
+              "name": "Малина-Клубника-Лайм",
+              "volume_range_ml": "600–900",
+              "price_range": "800–1000",
+              "ingredients": [
+                { "name": "Пюре малины", "amount": 25, "unit": "мл" },
+                { "name": "Пюре клубники", "amount": 25, "unit": "мл" },
+                { "name": "Лайм", "amount": 9, "unit": "г" },
+                { "name": "Мята", "amount": 7, "unit": "г" },
+                { "name": "Мёд", "amount": 30, "unit": "г" }
+              ]
+            },
+            {
+              "name": "Клюква-Апельсин",
+              "volume_range_ml": "600–900",
+              "price_range": "800–1000",
+              "ingredients": [
+                { "name": "Апельсин", "amount": 50, "unit": "г" },
+                { "name": "Пюре клюквы", "amount": 100, "unit": "г" },
+                { "name": "Эрл Грей", "amount": 10, "unit": "г" }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "coffee": {
+      "title": "Кофе",
+      "items": [
+        { "name": "Американо", "volume_ml": 200, "price": 300, "coffee_grams": 12 },
+        { "name": "Капучино", "volume_ml": 300, "price": 350, "coffee_grams": 13 },
+        { "name": "Латте", "volume_ml": 300, "price": 350, "coffee_grams": 13 },
+        { "name": "Эспрессо", "volume_ml": 30, "price": 250, "coffee_grams": 15 }
+      ]
+    },
+    "snacks": {
+      "title": "Снеки",
+      "groups": {
+        "portion": {
+          "title": "Порционные",
+          "items": [
+            { "name": "Фисташки", "grams": 100, "price": 500 },
+            { "name": "Арахис", "grams": 100, "price": 300 },
+            { "name": "Чипсы", "grams": 150, "price": 250 },
+            { "name": "Мясные чипсы", "grams": 150, "price": 450 }
+          ]
+        },
+        "non_portion": {
+          "title": "Не порционные",
+          "items": [
+            { "name": "Лэйс маленькие ассорти", "price": 250 },
+            { "name": "Лэйс большие ассорти", "price": 350 },
+            { "name": "Батончик маленький", "price": 150 },
+            { "name": "Батончик средний", "price": 250 },
+            { "name": "Батончик большой", "price": 300 }
+          ]
+        }
+      }
+    },
+    "kitchen": {
+      "title": "Кухня",
+      "items": [
+        { "name": "Сэндвич с курицей", "price": 720 },
+        { "name": "Сэндвич моцарелла и помидоры", "price": 720 },
+        { "name": "Сэндвич с пастрами на ляпуне", "price": 690 },
+        { "name": "Сэндвич ветчина, песто, моцарелла", "price": 720 },
+        { "name": "Ролл с курицей", "price": 720 },
+        { "name": "Ролл с рыбой", "price": 760 },
+        { "name": "Борщ", "price": 750 },
+        { "name": "Плов с курицей", "price": 650 },
+        { "name": "Салат греческий", "price": 720 },
+        { "name": "Салат цезарь", "price": 720 },
+        { "name": "Блинчик Креп-Сюзетт", "price": 620 },
+        { "name": "Блинчик шоколадная рикотта с бананом", "price": 560 }
+      ]
+    },
+    "pizza": {
+      "title": "Пицца",
+      "items": [
+        { "name": "Баварская", "price": 750 },
+        { "name": "4 сыра", "price": 750 },
+        { "name": "Маргарита", "price": 750 },
+        { "name": "Пепперони", "price": 750 },
+        { "name": "Ветчина-грибы", "price": 750 },
+        { "name": "Груша-горгонзола", "price": 750 }
+      ]
+    }
+  }
+}
