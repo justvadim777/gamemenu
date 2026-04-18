@@ -1,0 +1,177 @@
+// Схема базы данных Bartender Trainer TWA.
+// Документация модели — CLAUDE.md, раздел 6.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Venue {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  users     User[]
+  cocktails Cocktail[]
+  sessions  GameSession[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  telegramId   BigInt   @unique
+  username     String?
+  firstName    String?
+  lastName     String?
+  photoUrl     String?
+  role         Role     @default(BARMAN)
+  venueId      String
+  venue        Venue    @relation(fields: [venueId], references: [id])
+  xp           Int      @default(0)
+  level        Int      @default(1)
+  createdAt    DateTime @default(now())
+  lastActiveAt DateTime @default(now())
+
+  sessions        GameSession[]
+  answers         Answer[]
+  achievements    UserAchievement[]
+  flashcards      FlashcardState[]
+  dailyChallenges DailyChallenge[]
+}
+
+enum Role {
+  BARMAN
+  MANAGER
+  OWNER
+}
+
+model Cocktail {
+  id        String  @id @default(cuid())
+  venueId   String
+  venue     Venue   @relation(fields: [venueId], references: [id])
+  name      String
+  category  String // Хиты, Классика, Авторские, Микс, Шоты
+  volume    String? // "300мл"
+  method    String? // "Шейк 30 сек, стрейнер в шале"
+  glassware String? // "Хайбол со льдом"
+  criteria  String? // "Баланс горечи и сладости"
+  price     Int? // в рублях, для справки
+  isActive  Boolean @default(true)
+
+  ingredients CocktailIngredient[]
+  answers     Answer[]
+  flashcards  FlashcardState[]
+}
+
+model Ingredient {
+  id        String  @id @default(cuid())
+  baseName  String  @unique // "Ром", "Водка", "Лимонный фрэш"
+  category  String? // Alcohol, Mixer, Syrup, Fresh, Ice
+
+  cocktails CocktailIngredient[]
+}
+
+model CocktailIngredient {
+  cocktailId   String
+  cocktail     Cocktail   @relation(fields: [cocktailId], references: [id], onDelete: Cascade)
+  ingredientId String
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id])
+  amount       Int // численное количество
+  unit         String // "мл", "г", "капель"
+  displayOrder Int    @default(0)
+
+  @@id([cocktailId, ingredientId])
+}
+
+model GameSession {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+  venueId    String
+  venue      Venue     @relation(fields: [venueId], references: [id])
+  mode       GameMode
+  score      Int       @default(0)
+  streak     Int       @default(0)
+  maxStreak  Int       @default(0)
+  total      Int
+  correct    Int       @default(0)
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+
+  answers Answer[]
+}
+
+enum GameMode {
+  GUESS_COCKTAIL
+  BUILD_COCKTAIL
+  FLASHCARDS
+  SPEED
+  METHOD_SERVE
+  DAILY_CHALLENGE
+  TOURNAMENT
+}
+
+model Answer {
+  id         String      @id @default(cuid())
+  sessionId  String
+  session    GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User        @relation(fields: [userId], references: [id])
+  cocktailId String
+  cocktail   Cocktail    @relation(fields: [cocktailId], references: [id])
+  mode       GameMode
+  isCorrect  Boolean
+  timeMs     Int
+  createdAt  DateTime    @default(now())
+}
+
+model FlashcardState {
+  userId       String
+  cocktailId   String
+  user         User      @relation(fields: [userId], references: [id])
+  cocktail     Cocktail  @relation(fields: [cocktailId], references: [id])
+  easeFactor   Float     @default(2.5)
+  interval     Int       @default(1)
+  repetitions  Int       @default(0)
+  nextReviewAt DateTime  @default(now())
+  lastReviewAt DateTime?
+
+  @@id([userId, cocktailId])
+}
+
+model Achievement {
+  id          String  @id @default(cuid())
+  code        String  @unique // "first_cocktail", "hits_master"
+  title       String
+  description String
+  iconUrl     String?
+  xpReward    Int     @default(0)
+
+  users UserAchievement[]
+}
+
+model UserAchievement {
+  userId        String
+  achievementId String
+  user          User        @relation(fields: [userId], references: [id])
+  achievement   Achievement @relation(fields: [achievementId], references: [id])
+  unlockedAt    DateTime    @default(now())
+
+  @@id([userId, achievementId])
+}
+
+model DailyChallenge {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  date        DateTime @db.Date
+  cocktailIds String[] // 5 коктейлей
+  completed   Boolean  @default(false)
+  score       Int      @default(0)
+
+  @@unique([userId, date])
+}

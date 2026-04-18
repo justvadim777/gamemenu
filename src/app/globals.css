@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Фирменные цвета «Остров Lounge» (см. CLAUDE.md §9):
+ *   Фон       #070707
+ *   Акцент    #c9a84c  (золото)
+ *   Текст     #ededed
+ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ostrov-bg: #070707;
+  --color-ostrov-panel: #111111;
+  --color-ostrov-gold: #c9a84c;
+  --color-ostrov-text: #ededed;
+  --color-ostrov-muted: #8a8a8a;
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background-color: var(--color-ostrov-bg);
+  color: var(--color-ostrov-text);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), Georgia, serif;
+  letter-spacing: 0.01em;
 }

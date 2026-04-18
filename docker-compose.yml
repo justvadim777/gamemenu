@@ -1,0 +1,50 @@
+# Docker Compose для локальной и продакшн-среды Bartender Trainer TWA.
+# На VPS (Остров Lounge) запускается рядом с Cashflow/Capital — порты наружу
+# не публикуем, nginx на хосте проксирует на сервис `app` через общую сеть.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bartender}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bartender}
+      POSTGRES_DB: ${POSTGRES_DB:-bartender}
+    volumes:
+      - bartender-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bartender}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "127.0.0.1:5433:5432"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL:-postgresql://bartender:bartender@db:5432/bartender?schema=public}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3010:3000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  bartender-db:

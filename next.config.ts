@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Standalone-сборка для запуска в Docker-контейнере (см. Dockerfile).
+  output: "standalone",
 };
 
 export default nextConfig;
