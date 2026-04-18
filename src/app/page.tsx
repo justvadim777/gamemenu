@@ -30,6 +30,12 @@ const modes: ModeCard[] = [
     description: "Название → состав, метод, подача",
     tag: "MVP",
   },
+  {
+    href: "/menu",
+    title: "Меню бара",
+    description: "Полный справочник: коктейли, алкоголь, кухня",
+    tag: "Справка",
+  },
 ];
 
 export default function Home() {

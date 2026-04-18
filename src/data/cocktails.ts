@@ -1,9 +1,10 @@
 // Адаптер поверх menu-snapshot.json — выгрузки меню «Остров Lounge» из Notion
-// (страница 33403017-bde4-819b-8acb-f868ded22593, см. §6 CLAUDE.md).
+// (страница 33403017-bde4-819b-8acb-f868ded22593, §6 CLAUDE.md).
 //
-// В MVP данные идут напрямую из JSON. Когда появится Prisma seed — источник
-// заменится на БД, но тип Cocktail и структура CocktailIngredient останутся
-// совместимыми с моделями §6.
+// Для игр (§4 CLAUDE.md) нужен состав. Играем всем, где есть ingredients[]:
+// hits, classic, author, mix, shots, pf_shots, tea.non_tea («Нечайные»).
+// Остальные категории (алкоголь, вино, лимонады, чай, кофе, снеки, кухня,
+// пицца) показываются только в справочнике /menu (см. src/data/menu.ts).
 
 import snapshot from "./menu-snapshot.json";
 
@@ -19,7 +20,9 @@ export type CocktailCategory =
   | "Классика"
   | "Авторские"
   | "Микс-дринки"
-  | "Шоты";
+  | "Шоты"
+  | "ПФ шоты"
+  | "Нечайные";
 
 export interface CocktailIngredient {
   baseName: string;
@@ -32,10 +35,8 @@ export interface Cocktail {
   name: string;
   category: CocktailCategory;
   method?: CocktailMethod;
-  /** Полное описание метода как в меню (для режима «Метод и подача», этап v1). */
   methodFull?: string;
   glassware?: Glassware;
-  /** Полное описание подачи как в меню. */
   glasswareFull?: string;
   volumeMl?: number;
   price?: number;
@@ -43,9 +44,7 @@ export interface Cocktail {
   ingredients: CocktailIngredient[];
 }
 
-// ── Нормализация method и glassware ──────────────────────────────────
-// Меню использует свободные формулировки («Хардшейк 30 сек, перелить в хайбол»),
-// а игра §4.5 требует enum. Собираем keyword-маппинг.
+// ── Нормализация ─────────────────────────────────────────────────────
 
 function parseMethod(raw: string | undefined): CocktailMethod | undefined {
   if (!raw) return undefined;
@@ -68,9 +67,8 @@ function parseGlassware(raw: string | undefined): Glassware | undefined {
   return undefined;
 }
 
-// Для режима «Собери коктейль» сравнение идёт по baseName (см. §6 CLAUDE.md).
-// Бренды (Хаски, Барсело, Болс) в игре не учитываются. Из «Водка Хаски» должно
-// остаться «Водка», из «Сироп Барлайн яблоко» — «Сироп яблоко».
+// Бренды убираем из baseName, чтобы §4.2 «Собери коктейль» сравнивал по базе
+// («Водка Хаски» и «Водка» — одно и то же, §6 CLAUDE.md).
 const BRAND_WORDS = new Set([
   "хаски",
   "барсело",
@@ -101,7 +99,7 @@ function normalizeIngredient(raw: string): string {
   return cleaned.length === 0 ? raw : cleaned;
 }
 
-// ── Чтение snapshot'а ────────────────────────────────────────────────
+// ── Типы snapshot'а ──────────────────────────────────────────────────
 
 interface SnapshotIngredient {
   name: string;
@@ -116,39 +114,88 @@ interface SnapshotItem {
   method?: string;
   glassware?: string;
   criteria?: string;
-  // Опционально: категории вроде non_alcoholic, tea, kitchen состава не имеют.
   ingredients?: SnapshotIngredient[];
 }
 
-interface SnapshotCategory {
-  title: string;
-  items?: SnapshotItem[];
+// ── Источники игровых позиций ───────────────────────────────────────
+
+interface CategorySource {
+  slug: string;
+  label: CocktailCategory;
+  /** Путь в JSON до массива items[]. */
+  pick: (snap: unknown) => SnapshotItem[];
 }
 
-interface Snapshot {
-  categories: Record<string, SnapshotCategory>;
+function get<T = unknown>(obj: unknown, path: readonly string[]): T | undefined {
+  let cur: unknown = obj;
+  for (const key of path) {
+    if (cur && typeof cur === "object" && key in (cur as object)) {
+      cur = (cur as Record<string, unknown>)[key];
+    } else {
+      return undefined;
+    }
+  }
+  return cur as T | undefined;
 }
 
-const CATEGORY_MAP: Record<string, CocktailCategory> = {
-  hits: "Хиты",
-  classic: "Классика",
-  author: "Авторские",
-  mix: "Микс-дринки",
-  shots: "Шоты",
-};
+const PLAYABLE: CategorySource[] = [
+  {
+    slug: "hits",
+    label: "Хиты",
+    pick: (s) => get<SnapshotItem[]>(s, ["categories", "hits", "items"]) ?? [],
+  },
+  {
+    slug: "classic",
+    label: "Классика",
+    pick: (s) =>
+      get<SnapshotItem[]>(s, ["categories", "classic", "items"]) ?? [],
+  },
+  {
+    slug: "author",
+    label: "Авторские",
+    pick: (s) =>
+      get<SnapshotItem[]>(s, ["categories", "author", "items"]) ?? [],
+  },
+  {
+    slug: "mix",
+    label: "Микс-дринки",
+    pick: (s) => get<SnapshotItem[]>(s, ["categories", "mix", "items"]) ?? [],
+  },
+  {
+    slug: "shots",
+    label: "Шоты",
+    pick: (s) =>
+      get<SnapshotItem[]>(s, ["categories", "shots", "items"]) ?? [],
+  },
+  {
+    slug: "pf",
+    label: "ПФ шоты",
+    pick: (s) =>
+      get<SnapshotItem[]>(s, ["categories", "pf_shots", "items"]) ?? [],
+  },
+  {
+    slug: "nontea",
+    label: "Нечайные",
+    pick: (s) =>
+      get<SnapshotItem[]>(s, [
+        "categories",
+        "tea",
+        "groups",
+        "non_tea",
+        "items",
+      ]) ?? [],
+  },
+];
 
-function toId(name: string, category: string): string {
+function toId(name: string, slug: string): string {
   const base = name
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/(^-|-$)/g, "");
-  return `${category}-${base}`;
+  return `${slug}-${base}`;
 }
 
-function toCocktail(
-  item: SnapshotItem,
-  key: keyof typeof CATEGORY_MAP,
-): Cocktail {
+function toCocktail(item: SnapshotItem, src: CategorySource): Cocktail {
   const ingredients: CocktailIngredient[] = (item.ingredients ?? [])
     .map((i) => ({
       baseName: normalizeIngredient(i.name),
@@ -157,14 +204,13 @@ function toCocktail(
         ? i.unit
         : "мл") as CocktailIngredient["unit"],
     }))
-    // Для игр нет смысла показывать «Лёд 120г» как отдельный ингредиент —
-    // бармен это добавляет по умолчанию. Исключаем из состава.
+    // Лёд не показываем — бармен его добавляет по умолчанию.
     .filter((i) => i.baseName.toLowerCase() !== "лёд");
 
   return {
-    id: toId(item.name, key),
+    id: toId(item.name, src.slug),
     name: item.name,
-    category: CATEGORY_MAP[key],
+    category: src.label,
     method: parseMethod(item.method),
     methodFull: item.method,
     glassware: parseGlassware(item.glassware),
@@ -177,14 +223,11 @@ function toCocktail(
 }
 
 function buildCocktails(): Cocktail[] {
-  const snap = snapshot as unknown as Snapshot;
   const out: Cocktail[] = [];
-  for (const key of Object.keys(CATEGORY_MAP) as (keyof typeof CATEGORY_MAP)[]) {
-    const cat = snap.categories[key];
-    if (!cat?.items) continue;
-    for (const item of cat.items) {
+  for (const src of PLAYABLE) {
+    for (const item of src.pick(snapshot)) {
       if (!item.ingredients || item.ingredients.length === 0) continue;
-      out.push(toCocktail(item, key));
+      out.push(toCocktail(item, src));
     }
   }
   return out;
